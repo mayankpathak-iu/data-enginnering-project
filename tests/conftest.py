@@ -2,6 +2,23 @@ from pathlib import Path
 
 import duckdb
 import pytest
+from pyspark.sql import SparkSession
+
+
+@pytest.fixture(scope="session")
+def spark_session():
+    """Start a small local Spark session for synthetic-data tests."""
+    session = (
+        SparkSession.builder.master("local[2]")
+        .appName("nyc-taxi-test")
+        .config("spark.ui.enabled", "false")
+        .config("spark.driver.host", "127.0.0.1")
+        .config("spark.driver.bindAddress", "127.0.0.1")
+        .getOrCreate()
+    )
+    session.sparkContext.setLogLevel("ERROR")
+    yield session
+    session.stop()
 
 
 @pytest.fixture

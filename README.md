@@ -1,17 +1,18 @@
 # NYC Taxi Data Engineering & Analytics Platform
 
-This project builds a local batch pipeline for NYC Yellow Taxi trip data. It uses Docker Compose, Apache Airflow, Python, Parquet, DuckDB, and PostgreSQL for Airflow metadata.
+This project builds a local batch pipeline for NYC Yellow Taxi trip data. It uses Docker Compose, Apache Airflow, Python, PySpark, Parquet, DuckDB, and PostgreSQL for Airflow metadata.
 
 ## Current implementation
 
 - Airflow runs with LocalExecutor and PostgreSQL metadata storage.
 - `nyc_taxi_ingestion` copies a source Parquet file into Bronze, then validates its schema, row count, and pickup timestamps.
 - Automated pytest coverage uses small synthetic Parquet fixtures in temporary directories. Tests do not use the January 2026 dataset.
+- PySpark 4.0.1 and Java 17 are installed in the Airflow image. A local-mode runtime test verifies Spark can aggregate and write synthetic data on ARM64.
 - Silver transformations, Gold aggregations, and analytics queries are planned work and are not implemented yet.
 
 ## Local setup
 
-The Airflow image uses Python 3.11. Build and start the local services with:
+The Airflow image uses Python 3.11, PySpark 4.0.1, and Java 17. Build and start the local services with:
 
 ```bash
 docker compose up -d --build
@@ -59,4 +60,4 @@ data/gold/            Planned analytics datasets
 
 - The DAG is manually triggered and currently contains ingestion and validation only.
 - Bronze idempotency checks file size; it does not verify file contents with a checksum.
-- Silver and Gold processing and DuckDB analytics are not yet implemented.
+- Silver and Gold processing and DuckDB analytics are not yet implemented; the Spark test currently verifies runtime setup only.
