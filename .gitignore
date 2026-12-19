@@ -5,3 +5,4 @@ __pycache__/
 logs/*
 data/*
 !data/source/.gitkeep
+agents.md
